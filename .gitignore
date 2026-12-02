@@ -7,6 +7,9 @@ generated
 .routes.ts
 generatedAssets.json
 routes/styles.css
+styles/out.css
+lib/inline-css.generated.ts
+routes/_assets/fonts/
 .vercel
 .netlify
 .wrangler

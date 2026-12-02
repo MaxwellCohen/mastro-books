@@ -2,6 +2,7 @@ import { html, htmlToResponse, type Handler } from "@mastrojs/mastro";
 import { BookDetail } from "../components/book.ts";
 import { Layout } from "../components/Layout.ts";
 import { Icon } from "../components/ui.ts";
+import { hostDocumentCacheControl } from "../lib/catalog-cache.server.ts";
 import { loadBook } from "../lib/catalog.server.ts";
 import { searchParamsOf } from "../lib/request.ts";
 import { buildHref } from "../lib/url-state.ts";
@@ -24,5 +25,7 @@ export const GET: Handler = async (req, ctx) => {
   ${BookDetail({ book })}
 </div>`,
     }),
+    200,
+    { "Cache-Control": hostDocumentCacheControl() },
   );
 };

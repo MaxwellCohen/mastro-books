@@ -1,11 +1,18 @@
-import { html, unsafeInnerHtml, type Html } from "@mastrojs/mastro";
+import { asset, html, unsafeInnerHtml, type Html } from "@mastrojs/mastro";
+import { inlineCss } from "../lib/inline-css.generated.ts";
 import type { SearchParams } from "../lib/url-state.ts";
+import { fontFaceCss, preloadFontHref } from "./fonts.ts";
 import { BookSearch, BookSidebar, MobileSidebar } from "./sidebar.ts";
 
 const DESCRIPTION =
   "Browse two million Goodreads books with Mastro, streaming search, and URL-driven filters.";
 
 // Applies the stored theme before first paint (no flash).
+// Prefetch same-origin pages on hover/pointer-down (Chromium; ignored elsewhere).
+const SPECULATION_RULES = JSON.stringify({
+  prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }],
+});
+
 const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||((t==="system"||!t)&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
 
 export const Layout = (props: { title?: string; searchParams: SearchParams; children: Html }) =>
@@ -23,12 +30,11 @@ export const Layout = (props: { title?: string; searchParams: SearchParams; chil
     <meta property="og:title" content="Mastro Books">
     <meta property="og:type" content="website">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="preload" as="font" type="font/woff2" href=${preloadFontHref()} crossorigin="anonymous">
+    <style>${unsafeInnerHtml(fontFaceCss() + inlineCss)}</style>
     <script>${unsafeInnerHtml(THEME_SCRIPT)}</script>
-    <script type="module" src="/app.client.js"></script>
+    <script type="module" src=${asset("app.client.js")}></script>
+    <script type="speculationrules">${unsafeInnerHtml(SPECULATION_RULES)}</script>
   </head>
   <body class="bg-surface text-black antialiased dark:bg-surface-dark dark:text-white">
     <div class="group flex min-h-dvh">

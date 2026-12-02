@@ -1,24 +1,12 @@
 import { Mastro } from "@mastrojs/mastro";
-import { loadRoutes } from "@mastrojs/mastro/file-routes";
+import assets from "./generatedAssets.json" with { type: "json" };
 import { notFound } from "./middleware/notFound.ts";
-import * as bookPage from "./routes/[id].server.ts";
-import * as home from "./routes/index.server.ts";
+import { routes } from "./routes.ts";
 
-// Serverless entry shared by Cloudflare, Vercel and Netlify. Static imports (instead of the
-// dynamic ones in `.routes.ts`) make sure every bundler/tracer includes the route modules.
-// Static files come from the host (`generated/`), so no static-file middleware is registered.
-const modules: Record<string, Record<string, unknown>> = {
-  "routes/index.server.ts": home,
-  "routes/[id].server.ts": bookPage,
-};
+// `asset()` reads the fingerprint map from here; Node loads generatedAssets.json from disk instead.
+(globalThis as { _mastroAssets?: Record<string, string> })._mastroAssets = assets;
 
-const routes = loadRoutes(
-  [
-    { name: "routes/index.server.ts", pathname: "/" },
-    { name: "routes/[id].server.ts", pathname: "/:id{}" },
-  ],
-  async (name) => modules[name]!,
-);
-
+// Serverless entry shared by Cloudflare, Vercel and Netlify. Static files come from the host
+// (`generated/`), so no static-file middleware is registered.
 export const app = new Mastro({ routes }).use(notFound);
 export const fetch = app.createHandler();

@@ -28,3 +28,13 @@ Copy `.env.example` to `.env`:
 - All three share `app.ts` (the Mastro app with a static route list) and serve `generated/` as static assets; everything else goes to the function.
 - `POSTGRES_URL` is set on every host (Vercel and Netlify environment variable, Cloudflare secret). Without it the app serves the preview catalog.
 - Node: `server.ts` uses `createFileRouterApp()` with `srvx`.
+
+### `optimized` branch
+
+| Host | URL |
+| --- | --- |
+| Vercel | https://mastro-books-optimized.vercel.app |
+| Netlify | https://mastro-books-max-optimized.netlify.app |
+| Cloudflare Workers | https://mastro-books-optimized.to-email-max.workers.dev |
+
+See `OPTIMIZATIONS.md`. On this branch `pnpm check` runs `pnpm build` first (the serverless entry imports the generated `generatedAssets.json`), and the Workers config needs a real KV namespace id for `CATALOG_CACHE` before deploying.

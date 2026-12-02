@@ -1,9 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "mastro-books",
+  "name": "mastro-books-optimized",
   "main": "worker.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
+  "kv_namespaces": [{ "binding": "CATALOG_CACHE", "id": "TODO" }],
   "assets": {
     "directory": "./generated"
   }
