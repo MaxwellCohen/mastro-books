@@ -1,0 +1,13 @@
+.DS_Store
+.env*
+!.env.example
+*.log
+node_modules
+generated
+.routes.ts
+generatedAssets.json
+routes/styles.css
+.vercel
+.netlify
+.wrangler
+.dev.vars
